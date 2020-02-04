@@ -1,7 +1,6 @@
 # Festvial
-Festvial是一个基于Vertx、Rxjava等开源库，拥有IOC、AOP功能的响应式Web框架。
 
-***
+Festvial是一个基于Vertx、Rxjava等开源库，拥有IOC、AOP功能的响应式Web框架。
 
 功能特点：
 * 基于JSR330规范实现了IOC容器，同时支持JSR250的注解。
@@ -14,9 +13,8 @@ Festvial是一个基于Vertx、Rxjava等开源库，拥有IOC、AOP功能的响�
 * 对Vertx的Auth部分做了封装，只需要引入相应的依赖，就可以支持Shiro、JWT等权限管理框架，且支持使用注解来管理权限。
 * 支持使用Filter来对拦截Http请求。
 
-***
-
 # 功能设计
+
 ## 1. IOC模块设计
 
 ![ioc-design](https://github.com/bdqfork/festival/blob/master/images/design.png)
