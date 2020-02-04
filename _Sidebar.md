@@ -26,13 +26,12 @@
 ## [Web](https://github.com/bdqfork/festival/wiki/Web)
 
 * [Route](https://github.com/bdqfork/festival/wiki/Route)
-  * [RouteMapping](https://github.com/bdqfork/festival/wiki/Route#RouteMapping)
-  * [REST](https://github.com/bdqfork/festival/wiki/Route#REST)
-  * [RoutingContext](https://github.com/bdqfork/festival/wiki/Route#RoutingContext)
+  * [mapping](https://github.com/bdqfork/festival/wiki/Route#mapping)
+  * [rest](https://github.com/bdqfork/festival/wiki/Route#rest)
+  * [context](https://github.com/bdqfork/festival/wiki/Route#context)
 
 * [Param](https://github.com/bdqfork/festival/wiki/Param)
-  * [Context](https://github.com/bdqfork/festival/wiki/Param#Context)
-  * [Primitive](https://github.com/bdqfork/festival/wiki/Param#Primitive)
-  * [Collection](https://github.com/bdqfork/festival/wiki/Param#Collection)
+  * [primitive](https://github.com/bdqfork/festival/wiki/Param#primitive)
+  * [collection](https://github.com/bdqfork/festival/wiki/Param#collection)
 
 * [Auth](https://github.com/bdqfork/festival/wiki/Auth)
