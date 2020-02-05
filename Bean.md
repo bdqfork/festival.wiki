@@ -1,11 +1,3 @@
-使用IoC容器，有如下几个步骤
-
-1. 使用@Named注解标注需要管理的bean。
-2. 设置bean的Scope属性（可选）。
-3. 创建ApplicationContext实例，启动上下文。
-5. 获取bean。
-6. 关闭上下文。
-
 ## @Named
 
 @Named是JSR-330中的注解，该注解标记的类将会作为bean，添加到容器中。此外，每一个bean都有一个id，id具有唯一性，需要在上下文中不重复。默认bean的id会由容器自动生成，如果需要定制，可以通过设置@Named的value来指定，但需要保证唯一性。下面这段代码是一个使用@Named标注一个bean的例子。
