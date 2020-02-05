@@ -1,45 +1,24 @@
-这个章节主要讲的是：
-
-* 使用AnnotationApplicationContext对象从扫描的包下向容器中添加bean，并从容器中取出bean。
-* 如何如何使用@Named注解标注bean
-* 如何配置Scope
-* 如何配置bean的初始化方法和预销毁方法
-
 要想将使用IoC容器，有如下几个步骤
 
-1. 使用@Named注解将要添加的bean标注出来，以便容器在扫描时能够识别。
-2. 设置bean的Scope属性，编写bean类或工厂方法。
-3. 将被依赖的bean也添加到容器中（有关依赖注入请查看Inject部分）。
-4. 获取AnnotationApplicationContext实例，将要扫描的包传入。这时，容器会自动扫描包下的bean并将其添加到容器中。
-5. 获取bean，在注入依赖过程完成后，自动执行自定义的初始化方法。
-6. 手动调用AnnotationApplicationContext的close方法时，会先执行bean自定义的销毁方法，再销毁容器中的单例bean。
-
-首先我们来看第一步。
+1. 使用@Named注解标注需要管理的bean。
+2. 设置bean的Scope属性（可选）。
+3. 创建ApplicationContext实例，启动上下文。
+5. 获取bean。
+6. 关闭上下文。
 
 ## @Named
 
-**@Named**注解可以将所有**被标注的类**存储到IoC容器中，容器还会将**被@Named标注的工厂方法的产品实例类型**存储到IoC容器。
-
-* 属性
-  * value：用于设置beanName。
-
-**需要注意的是，如果您没有设置value属性，beanName将会被设置为首字母小写的类名/工厂方法名。**
-
-下面是一个例子
+@Named是JSR-330中的注解，该注解标记的类将会作为bean，添加到容器中。此外，每一个bean都有一个id，id具有唯一性，需要在上下文中不重复。默认bean的id会由容器自动生成，如果需要定制，可以通过设置@Named的value来指定，但需要保证唯一性。下面这段代码是一个使用@Named标注一个bean的例子。
 
 ```java
-//这个类的beanName为“exampleBean”
+// bean的名称将由容器生成
 @Named
-public class ExampleBean(){}
+public class ExampleBean1(){}
 
-//这个工厂方法产品实例的beanName为“exampleBean”
-@Named("exampleBean")
-public Object exampleFactoryMethod(Object bean){
-    return bean;
-}
+// bean名称为example
+@Named("example")
+public class ExampleBean2(){}
 ```
-
-那么Scope属性如何设置呢？
 
 ## Scope
 
