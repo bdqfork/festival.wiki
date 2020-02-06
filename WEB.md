@@ -36,16 +36,12 @@
 @Singleton
 @Route
 public class HelloController {
-}
-```
-
-在HelloController中创建hello方法并加入@GetMapping注解指明对应的url和请求方法：
-
-```java
+    //中创建hello方法并加入@GetMapping注解指明对应的url和请求方法
     @GetMapping("/hello")
     public String hello() {
         return "hello festival";
     }
+}
 ```
 
 ### 启动项目
