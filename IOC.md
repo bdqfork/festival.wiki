@@ -7,10 +7,23 @@
 3. 创建ApplicationContext实例，启动上下文
 4. 获取bean。
 5. 关闭上下文
-
-### 向容器中添加bean
-
-将festival的jar包导入到项目中。
+### 新建项目
+首先我们应该先将依赖导入到maven工程。在pom.xml文件中添加以下内容
+```xml
+<!-- https://mvnrepository.com/artifact/com.github.bdqfork/festival-core -->
+        <dependency>
+            <groupId>com.github.bdqfork</groupId>
+            <artifactId>festival-core</artifactId>
+            <version>0.3</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/com.github.bdqfork/festival-parent -->
+        <dependency>
+            <groupId>com.github.bdqfork</groupId>
+            <artifactId>festival-context</artifactId>
+            <version>0.3</version>
+        </dependency>
+```
+### 向容器中添加bean。
 
 在src/main/java/bean目录下，新建一个ExampleBean类，并使用@Named注解标注，代码如下：
 
@@ -46,7 +59,8 @@ public class ConfigurationBean{
 public class Example{
     public static void main(String[] args){
         AnnotationApplicationContext applicationContext = new AnnotationApplicationContext("bean");
-        ExampleBean bean = applicationContext.getBean(ExempleBean.class);
+        applicationContext.start();
+        ExampleBean bean = applicationContext.getBean(ExampleBean.class);
         ExampleBean factoryBean = applicationContext.getBean("factoryBean");
         applicationContext.close();
     }
