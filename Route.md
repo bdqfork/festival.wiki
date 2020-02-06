@@ -31,6 +31,7 @@ public class HelloController {
     }
 }
 ```
+映射方法的返回值会返回给前端，对于复杂对象会以json的形式返回。如果方法没有返回值，则需要用户自行处理请求的响应，这需要用户获取请求的上下文RoutingContext来实现。
 
 ## rest    
 
@@ -41,24 +42,24 @@ public class HelloController {
 @Route
 public class UserController {
 
-    @GetMapping("/user")
-    public User getUser() {
-        ...
+    @GetMapping("/hello")
+    public String hello() {
+        return "hello festival";
     }
     
-    @PostMapping("/user")
-    public User addUser() {
-        ...
+    @PostMapping("/hello")
+    public String hello() {
+        return "hello festival";
     }
     
-    @PutMapping("/user")
-    public boolean getUser() {
-        ...
+    @PutMapping("/hello")
+    public String hello() {
+        return "hello festival";
     }
     
-    @DeleteMapping("/user")
-    public int getUser() {
-        ...
+    @DeleteMapping("/hello")
+    public String hello() {
+        return "hello festival";
     }
     
 }
@@ -66,14 +67,16 @@ public class UserController {
 
 ## context
 
-当mapping方法的参数类型为RoutingContext时，支持将http请求的上下文注入给它：
+WebServer对于每一个请求，都会创建一个RoutingContext，代表请求的上下文，通过RoutingContext可以获取所有的请求数据以及对请求作出一些响应，具体可以参考Vertx-Web的相关问题。RoutingContext的获取，可以通过在路由方法上声明一个RoutingContext来实现，RoutingContext的实例将自动注入到方法上。
+
 ```java
 @GetMapping("/testContext")
-public Void test(RoutingContext routingContext) {
+public void test(RoutingContext routingContext) {
     ...
 }
 ```
-可以通过RoutingContext对http请求和相应做多种操作：
+
+获取了RoutingContext之后，可以通过RoutingContext对Http请求和响应做多种操作：
 - 获取请求参数
     ```java
     MultiMap queryParams = routingContext.queryParams();
@@ -96,4 +99,4 @@ public Void test(RoutingContext routingContext) {
         .putHeader("content-type", "text/plain")
         .end("Hello World from Vert.x-Web!");
     ```
-更多routingContext用法请参考[RoutingContext文档](https://vertx.io/docs/apidocs/io/vertx/reactivex/ext/web/RoutingContext.html)、[HttpServerRequest文档](https://vertx.io/docs/apidocs/io/vertx/reactivex/core/http/HttpServerRequest.html)[HttpServerResponse文档](https://vertx.io/docs/apidocs/io/vertx/reactivex/core/http/HttpServerResponse.html)
+更多RoutingContext用法请参考[RoutingContext文档](https://vertx.io/docs/apidocs/io/vertx/reactivex/ext/web/RoutingContext.html)、[HttpServerRequest文档](https://vertx.io/docs/apidocs/io/vertx/reactivex/core/http/HttpServerRequest.html)[HttpServerResponse文档]、(https://vertx.io/docs/apidocs/io/vertx/reactivex/core/http/HttpServerResponse.html)。
