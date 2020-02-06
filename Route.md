@@ -1,10 +1,10 @@
 Route是festival-web核心功能之一，被@Route注解的类将作为MVC模式中的控制器。
 
-该类应当以单例的方式注入festive容器，可以定义多个表示路由映射的方法。
+该类应当以单例的方式注入festive容器，可以在其中定义多个表示路由映射的方法。
 
 ## mapping
 
-在控制器中可以编写带有@RouteMapping(包括其子注解@GetMapping、@PostMapping、@PutMapping、@DeleteMapping)的方法控制http请求各具体路径的相应内容。@RouteMapping(包括@GetMapping、@PostMapping、@PutMapping、@DeleteMapping)的value映射url路径，当添加@RouteMapping到控制器类上时，其value可以作为此类下所有请求方法http请求路径的父路径。
+在控制器中可以编写带有@RouteMapping(包括其子注解@GetMapping、@PostMapping、@PutMapping、@DeleteMapping)的方法控制http请求各具体路径的相应内容，@RouteMapping(包括@GetMapping、@PostMapping、@PutMapping、@DeleteMapping)的value映射url路径。当添加@RouteMapping到控制器类上时，其value可以作为此类下所有请求方法http请求路径的父路径。
 ```java
 @Singleton
 @Route
@@ -20,7 +20,7 @@ public class HelloController {
 
 ## rest    
 
-支持Restful风格,@RouteMapping注解可设置其methed值指定对应的http请求方法，默认为OPTIONS,通过@GetMapping、@PostMapping、@PutMapping、@DeleteMapping也可以指定特定的http请求方法
+支持Restful风格,@RouteMapping注解可通过设置其methed值指定对应的http请求方法，默认为OPTIONS,通过用@GetMapping、@PostMapping、@PutMapping、@DeleteMapping代替也可以指定特定的http请求方法
 ```java
 @Singleton
 @Route
