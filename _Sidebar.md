@@ -21,7 +21,7 @@
   * [property](https://github.com/bdqfork/festival/wiki/Inject#property)
   * [factory](https://github.com/bdqfork/festival/wiki/Inject#factory)
 
-* [ApplicationContext](https://github.com/bdqfork/festival/wiki/ApplicationContext)
+* [Context](https://github.com/bdqfork/festival/wiki/Context)
 
 ## [AOP](https://github.com/bdqfork/festival/wiki/AOP)
 
