@@ -30,7 +30,7 @@
 
 ### 创建@Route注解的路由
 
-新建一个HelloController类加上@Route注解来使之成为控制层，注意为了效率我们通常增加@Singleton注解避免他在容器中反复创建：
+新建一个HelloController类加上@Route注解来使之成为路由，并创建一个hello方法，通过@GetMapping将请求映射到该方法。
 
 ```java
 @Singleton
