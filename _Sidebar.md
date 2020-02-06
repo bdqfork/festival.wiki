@@ -35,3 +35,5 @@
   * [collection](https://github.com/bdqfork/festival/wiki/Param#collection)
 
 * [Auth](https://github.com/bdqfork/festival/wiki/Auth)
+
+* [VerticleService](https://github.com/bdqfork/festival/wiki/VerticleService)
