@@ -13,7 +13,7 @@
 <dependency>
     <groupId>com.github.bdqfork</groupId>
     <artifactId>festival-context</artifactId>
-    <version>0.3</version>
+    <version>{lasted.version}</version>
 </dependency>
 ```
 ### 向容器中添加bean。
