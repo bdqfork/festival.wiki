@@ -10,7 +10,7 @@
 <dependency>
     <artifactId>festival-web</artifactId>
     <groupId>com.github.bdqfork</groupId>
-    <version>0.3</version>
+    <version>{lasted.version}</version>
 </dependency>
 ```
 
