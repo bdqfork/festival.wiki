@@ -1,6 +1,4 @@
-Route是festival-web核心功能之一，被@Route注解的类将作为MVC模式中的控制器。
-
-该类应当以单例的方式注入festive容器，可以定义多个表示路由映射的方法。
+Route是festival-web核心功能之一，在编写Web服务的时候，首先需要的就是声明一个Route路由。路由本身是一个由@Route注解标注的一个类，一个类一旦被@Route注解标注，那么便可以将Web请求映射到其拥有的方法上。
 
 ## mapping
 
