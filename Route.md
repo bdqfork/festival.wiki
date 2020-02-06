@@ -2,14 +2,30 @@ Route是festival-web核心功能之一，在编写Web服务的时候，首先需
 
 ## mapping
 
-在控制器中可以编写带有@RouteMapping(包括其子注解@GetMapping、@PostMapping、@PutMapping、@DeleteMapping)的方法控制http请求各具体路径的相应内容。@RouteMapping(包括@GetMapping、@PostMapping、@PutMapping、@DeleteMapping)的value映射url路径，当添加@RouteMapping到控制器类上时，其value可以作为此类下所有请求方法http请求路径的父路径。
+为了将请求映射到路由类的方法上，可以在路由类的方法上使用@RouteMapping注解来声明一个请求映射。使用@RouteMapping声明一个映射方法时，必须传入一个映射地址以及相应的Http请求方法。以下代码展示了@RouteMapping的使用方式。
+
 ```java
 @Singleton
 @Route
-@RouteMapping("/parent")
 public class HelloController {
+    
+    //hello方法最终的请求路径是/hello
+    @RouteMapping(value = "/hello",method = HttpMethod.GET)
+    public String hello() {
+        return "hello festival";
+    }
+}
+```
 
-    @GetMapping("/hello")
+除了定义映射方法之外，@RouteMapping也可以注解在路由类上，表示父路径，注解在路由类上的@RouteMapping不需要设置请求方法。使用方式如下：
+```java
+@Singleton
+@RouteMapping("/parent")
+@Route
+public class HelloController {
+    
+    //hello方法最终的请求路径是/parent/hello
+    @RouteMapping(value = "/hello",method = HttpMethod.GET)
     public String hello() {
         return "hello festival";
     }
@@ -18,29 +34,30 @@ public class HelloController {
 
 ## rest    
 
-支持Restful风格,@RouteMapping注解可设置其methed值指定对应的http请求方法，默认为OPTIONS,通过@GetMapping、@PostMapping、@PutMapping、@DeleteMapping也可以指定特定的http请求方法
+使用@RouteMapping可以声明一个映射方法，但每次都需要指定请求方式，未免太过麻烦，且不利于编写rest风格的路由。为了解决这个问题，可以使用@RouteMapping的子注解@GetMapping、@PostMapping、@PutMapping、@DeleteMapping。这4类注解分别对应了Http的4种请求，使用方式如下：
+
 ```java
 @Singleton
 @Route
 public class UserController {
 
     @GetMapping("/user")
-    public User getUser(@Param("id") int id) {
+    public User getUser() {
         ...
     }
     
     @PostMapping("/user")
-    public User addUser(@Param("id") int id, @Param("name") String name) {
+    public User addUser() {
         ...
     }
     
     @PutMapping("/user")
-    public boolean getUser(@Param("id") int id, @Param("name") String name) {
+    public boolean getUser() {
         ...
     }
     
     @DeleteMapping("/user")
-    public int getUser(@Param("id") int id) {
+    public int getUser() {
         ...
     }
     
