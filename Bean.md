@@ -14,7 +14,7 @@ public class ExampleBean2(){}
 
 ## Scope
 
-bean的Scope属性主要由**@Singleton**注解配置。Scope是bean的基本属性，容器通过判断Scope属性判断bean是否为单例。单例bean在获取时，容器都会给您提供同一个实例。多例bean，在每次获取时，容器都会生产一个新的实例。
+bean的Scope属性主要由@Singleton注解配置。Scope是bean的基本属性，容器通过判断Scope属性判断bean是否为单例。单例bean在获取时，容器都会给您提供同一个实例。多例bean，在每次获取时，容器都会生产一个新的实例。
 
 bean的**默认scope为多例**。使用@Singleton注解标注在您的**类和工厂方法上**，可以将您的bean设置为单例。
 
