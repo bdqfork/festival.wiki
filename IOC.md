@@ -46,7 +46,7 @@ public class ConfigurationBean{
 public class Example{
     public static void main(String[] args){
         AnnotationApplicationContext applicationContext = new AnnotationApplicationContext("bean");
-        ExampleBean bean = applicationContext.getBean("exampleBean");
+        ExampleBean bean = applicationContext.getBean(ExempleBean.class);
         ExampleBean factoryBean = applicationContext.getBean("factoryBean");
         applicationContext.close();
     }
