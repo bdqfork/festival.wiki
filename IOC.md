@@ -10,18 +10,11 @@
 ### 新建项目
 首先我们应该先将依赖导入到maven工程。在pom.xml文件中添加以下内容
 ```xml
-<!-- https://mvnrepository.com/artifact/com.github.bdqfork/festival-core -->
-        <dependency>
-            <groupId>com.github.bdqfork</groupId>
-            <artifactId>festival-core</artifactId>
-            <version>0.3</version>
-        </dependency>
-        <!-- https://mvnrepository.com/artifact/com.github.bdqfork/festival-parent -->
-        <dependency>
-            <groupId>com.github.bdqfork</groupId>
-            <artifactId>festival-context</artifactId>
-            <version>0.3</version>
-        </dependency>
+<dependency>
+    <groupId>com.github.bdqfork</groupId>
+    <artifactId>festival-context</artifactId>
+    <version>0.3</version>
+</dependency>
 ```
 ### 向容器中添加bean。
 
