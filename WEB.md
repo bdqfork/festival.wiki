@@ -28,7 +28,7 @@
 </plugin>
 ```
 
-### 创建@Route注解的控制层
+### 创建@Route注解的路由
 
 新建一个HelloController类加上@Route注解来使之成为控制层，注意为了效率我们通常增加@Singleton注解避免他在容器中反复创建：
 
