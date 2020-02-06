@@ -36,6 +36,8 @@
   * [primitive](https://github.com/bdqfork/festival/wiki/Param#primitive)
   * [collection](https://github.com/bdqfork/festival/wiki/Param#collection)
 
+* [Config](https://github.com/bdqfork/festival/wiki/Config)
+
 * [Auth](https://github.com/bdqfork/festival/wiki/Auth)
 
 * [VerticleService](https://github.com/bdqfork/festival/wiki/VerticleService)
