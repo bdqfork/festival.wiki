@@ -7,6 +7,7 @@
 3. 创建ApplicationContext实例，启动上下文
 4. 获取bean。
 5. 关闭上下文
+### 新建项目
 首先我们应该先将依赖导入到maven工程。在pom.xml文件中添加以下内容
 ```xml
 <!-- https://mvnrepository.com/artifact/com.github.bdqfork/festival-core -->
