@@ -36,18 +36,6 @@ public Object exampleFactoryMethod(Object bean){
     return bean;
 }
 ```
-
-## ApplicationContext
-
-我们想要获取bean，我们应该先获取一个**AnnotationApplicationContext**对象，**AnnotationApplicationContext**的构造方法的参数是您存放bean的包名，您可以**传入多个路径**，在**AnnotationApplicationContex**t实例创建的时候，容器会扫描所有包下面的bean，并将其存入IoC容器中。通过调用AnnotationApplicationContext的getBean()方法，就能够获取到bean了。
-
-下面是一个例子
-
-```java
-AnnotationApplicationContext context = new AnnotationApplicationContext("cn.example.bean");
-ExampleBean bean = context.getBean("exampleBean");
-```
-
 ## initializing
 
 一个bean在初始化时会做许多工作，您可以使您的类实现InitializingBean接口，来控制bean的初始化过程。通过重写InitializingBean接口中的afterPropertiesSet()方法，在注入依赖过程完成后，我们会自动帮您处理剩下的工作。
