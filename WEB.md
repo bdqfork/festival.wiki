@@ -17,18 +17,16 @@
 项目需要jdk1.8以上版本支持，可以在maven中添加插件：
 
 ```xml
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.6.0</version>
-                <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
-                </configuration>
-            </plugin>
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-compiler-plugin</artifactId>
+    <version>3.6.0</version>
+    <configuration>
+        <source>1.8</source>
+        <target>1.8</target>
+    </configuration>
+</plugin>
 ```
-
-
 
 ### 创建@Route注解的控制层
 
@@ -41,10 +39,10 @@ public class HelloController {
 }
 ```
 
-在HelloController中创建hello方法并加入@RouteMapping注解指明对应的url：
+在HelloController中创建hello方法并加入@GetMapping注解指明对应的url和请求方法：
 
 ```java
-    @RouteMapping("/hello")
+    @GetMapping("/hello")
     public String hello() {
         return "hello festival";
     }
@@ -65,7 +63,3 @@ public class DemoApplicationRunner {
 ```
 
 启动DemoApplicationRunner类，打开浏览器输入localhost:8080/hello,即可得到返回值.
-
-### 创建服务
-
-....
