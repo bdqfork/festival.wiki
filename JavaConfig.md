@@ -1,4 +1,4 @@
-## configration
+## configuration
 
 ## property
 
