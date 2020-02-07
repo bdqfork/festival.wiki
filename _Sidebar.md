@@ -37,6 +37,10 @@
   * [collection](https://github.com/bdqfork/festival/wiki/Param#collection)
 
 * [Config](https://github.com/bdqfork/festival/wiki/Config)
+  * [listen](https://github.com/bdqfork/festival/wiki/Config#listen)
+  * [upload](https://github.com/bdqfork/festival/wiki/Config#upload)
+  * [cookie](https://github.com/bdqfork/festival/wiki/Config#cookie)
+  * [session](https://github.com/bdqfork/festival/wiki/Config#session)
 
 * [Auth](https://github.com/bdqfork/festival/wiki/Auth)
 
