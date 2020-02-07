@@ -19,8 +19,8 @@ server:
 ```
 properties 配置实例：
 ```properties
-server.host= 127.0.0.1
-server.port= 80
+server.host = 127.0.0.1
+server.port = 80
 ```
 
 ### 文件上传
@@ -55,8 +55,8 @@ server:
 ```
 properties 配置实例：
 ```properties
-server.cookie.http.only= false
-server.cookie.secure= true
+server.cookie.http.only = false
+server.cookie.secure = true
 ```
 
 ### Session
@@ -77,8 +77,8 @@ server:
 properties 配置实例：
 ```properties
 server.session.timeout= 360000
-server.session.cookie.name= Festival-Cookie
-server.session.cookie.path= /festival-cookie
+server.session.cookie.name = Festival-Cookie
+server.session.cookie.path = /festival-cookie
 ```
 
 
