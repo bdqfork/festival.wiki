@@ -100,3 +100,5 @@ public void test(RoutingContext routingContext) {
         .end("Hello World from Vert.x-Web!");
     ```
 更多RoutingContext用法请参考[RoutingContext文档](https://vertx.io/docs/apidocs/io/vertx/reactivex/ext/web/RoutingContext.html)、[HttpServerRequest文档](https://vertx.io/docs/apidocs/io/vertx/reactivex/core/http/HttpServerRequest.html)[HttpServerResponse文档]、(https://vertx.io/docs/apidocs/io/vertx/reactivex/core/http/HttpServerResponse.html)。
+
+## custom
