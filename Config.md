@@ -76,7 +76,7 @@ server:
 ```
 properties 配置实例：
 ```properties
-server.session.timeout= 360000
+server.session.timeout = 360000
 server.session.cookie.name = Festival-Cookie
 server.session.cookie.path = /festival-cookie
 ```
