@@ -36,15 +36,22 @@ public class InjectedBean{
 }
 ```
 
-随后在主方法中获取InjectedBean实例：
+随后在src/main/java目录下的主方法中获取InjectedBean实例：
 
 ```java
- AnnotationApplicationContext annotationApplicationContext = new AnnotationApplicationContext("bean");
+public class main {
+    public static void main(String[] args) throws Exception {
+        AnnotationApplicationContext annotationApplicationContext = new AnnotationApplicationContext("bean");
         annotationApplicationContext.start();
         InjectBean bean = annotationApplicationContext.getBean(InjectBean.class);
         System.out.println(bean.getBean());
+    }
+}
 ```
-
+输出结果如下
+```java
+bean.Bean@30b8a058
+```
 可以看到，bean.getBean()的返回结果不为空。
 
 ## field
