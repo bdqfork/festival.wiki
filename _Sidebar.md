@@ -31,6 +31,7 @@
   * [mapping](https://github.com/bdqfork/festival/wiki/Route#mapping)
   * [rest](https://github.com/bdqfork/festival/wiki/Route#rest)
   * [context](https://github.com/bdqfork/festival/wiki/Route#context)
+  * [custom](https://github.com/bdqfork/festival/wiki/Route#custom)
 
 * [Param](https://github.com/bdqfork/festival/wiki/Param)
   * [primitive](https://github.com/bdqfork/festival/wiki/Param#primitive)
