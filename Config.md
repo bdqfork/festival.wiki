@@ -37,8 +37,8 @@ server:
 ```
 properties 配置实例：
 ```properties
-server.uploads.directory= /home/file
-server.uploads.limit: 2048
+server.uploads.directory = /home/file
+server.uploads.limit = 2048
 ```
 
 ### Cookie
@@ -69,10 +69,10 @@ yaml 配置实例：
 ```yaml
 server:
   session:
-  	timeout: 360000
-  	cookie:
-  	  name: Festival-Cookie
-  	  path: /festival-cookie
+    timeout: 360000
+    cookie:
+      name: Festival-Cookie
+      path: /festival-cookie
 ```
 properties 配置实例：
 ```properties
