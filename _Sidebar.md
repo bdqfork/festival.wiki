@@ -16,10 +16,10 @@
   * [field](https://github.com/bdqfork/festival/wiki/Inject#field)
   * [method](https://github.com/bdqfork/festival/wiki/Inject#method)
 
-* [Configration](https://github.com/bdqfork/festival/wiki/Configration)
-  * [configration](https://github.com/bdqfork/festival/wiki/Configration#configration)
-  * [property](https://github.com/bdqfork/festival/wiki/Configration#property)
-  * [factory](https://github.com/bdqfork/festival/wiki/Configration#factory)
+* [JavaConfig](https://github.com/bdqfork/festival/wiki/JavaConfig)
+  * [configration](https://github.com/bdqfork/festival/wiki/JavaConfig#configration)
+  * [property](https://github.com/bdqfork/festival/wiki/JavaConfig#property)
+  * [factory](https://github.com/bdqfork/festival/wiki/JavaConfig#factory)
 
 * [Context](https://github.com/bdqfork/festival/wiki/Context)
 
