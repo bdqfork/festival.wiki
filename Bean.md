@@ -29,12 +29,6 @@ bean的**默认scope为多例**。使用@Singleton注解标注在您的**类和�
 @Singleton
 @Named
 public class ExampleBean(){}
-
-//这个工厂方法的产品实例bean是多例的。
-@Named
-public Object exampleFactoryMethod(Object bean){
-    return bean;
-}
 ```
 ## initializing
 
