@@ -17,7 +17,7 @@
   * [method](https://github.com/bdqfork/festival/wiki/Inject#method)
 
 * [JavaConfig](https://github.com/bdqfork/festival/wiki/JavaConfig)
-  * [configration](https://github.com/bdqfork/festival/wiki/JavaConfig#configration)
+  * [configuration](https://github.com/bdqfork/festival/wiki/JavaConfig#configuration)
   * [property](https://github.com/bdqfork/festival/wiki/JavaConfig#property)
   * [factory](https://github.com/bdqfork/festival/wiki/JavaConfig#factory)
 
