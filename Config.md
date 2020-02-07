@@ -37,7 +37,7 @@ server.uploads.directory = /home/file
 server.uploads.limit = 2048
 ```
 
-## Cookie
+## cookie
 
 - server.cookie.http.only: 引导浏览器设置是否允许Javascript得到cookie,可以防止大多数XSS攻击
 - server.cookie.secure: 引导浏览器是否允许通过非Https协议发送cookie
@@ -55,7 +55,7 @@ server.cookie.http.only = false
 server.cookie.secure = true
 ```
 
-## Session
+## session
 
 - server.session.timeout: Session过期时间
 - server.session.cookie.name: Session-Cookie的名字
