@@ -39,7 +39,7 @@ public class InjectedBean{
 随后在src/main/java目录下的主方法中获取InjectedBean实例：
 
 ```java
-public class main {
+public class Example {
     public static void main(String[] args) throws Exception {
         AnnotationApplicationContext annotationApplicationContext = new AnnotationApplicationContext("bean");
         annotationApplicationContext.start();
