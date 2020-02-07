@@ -1,49 +1,65 @@
-Route是festival-web核心功能之一，被@Route注解的类将作为MVC模式中的控制器。
-
-该类应当以单例的方式注入festive容器，可以在其中定义多个表示路由映射的方法。
+Route是festival-web核心功能之一，在编写Web服务的时候，首先需要的就是声明一个Route路由。路由本身是一个由@Route注解标注的一个类，一个类一旦被@Route注解标注，那么便可以将Web请求映射到其拥有的方法上。
 
 ## mapping
 
-在控制器中可以编写带有@RouteMapping(包括其子注解@GetMapping、@PostMapping、@PutMapping、@DeleteMapping)的方法控制http请求各具体路径的相应内容，@RouteMapping(包括@GetMapping、@PostMapping、@PutMapping、@DeleteMapping)的value映射url路径。当添加@RouteMapping到控制器类上时，其value可以作为此类下所有请求方法http请求路径的父路径。
+为了将请求映射到路由类的方法上，可以在路由类的方法上使用@RouteMapping注解来声明一个请求映射。使用@RouteMapping声明一个映射方法时，必须传入一个映射地址以及相应的Http请求方法。以下代码展示了@RouteMapping的使用方式。
+
 ```java
 @Singleton
 @Route
-@RouteMapping("/parent")
 public class HelloController {
-
-    @GetMapping("/hello")
+    
+    //hello方法最终的请求路径是/hello
+    @RouteMapping(value = "/hello",method = HttpMethod.GET)
     public String hello() {
         return "hello festival";
     }
 }
 ```
 
+除了定义映射方法之外，@RouteMapping也可以注解在路由类上，表示父路径，注解在路由类上的@RouteMapping不需要设置请求方法。使用方式如下：
+```java
+@Singleton
+@RouteMapping("/parent")
+@Route
+public class HelloController {
+    
+    //hello方法最终的请求路径是/parent/hello
+    @RouteMapping(value = "/hello",method = HttpMethod.GET)
+    public String hello() {
+        return "hello festival";
+    }
+}
+```
+映射方法的返回值会返回给前端，对于复杂对象会以json的形式返回。如果方法没有返回值，则需要用户自行处理请求的响应，这需要用户获取请求的上下文RoutingContext来实现。
+
 ## rest    
 
-支持Restful风格,@RouteMapping注解可通过设置其methed值指定对应的http请求方法，默认为OPTIONS,通过用@GetMapping、@PostMapping、@PutMapping、@DeleteMapping代替也可以指定特定的http请求方法
+使用@RouteMapping可以声明一个映射方法，但每次都需要指定请求方式，未免太过麻烦，且不利于编写rest风格的路由。为了解决这个问题，可以使用@RouteMapping的子注解@GetMapping、@PostMapping、@PutMapping、@DeleteMapping。这4类注解分别对应了Http的4种请求，使用方式如下：
+
 ```java
 @Singleton
 @Route
 public class UserController {
 
-    @GetMapping("/user")
-    public User getUser(@Param("id") int id) {
-        ...
+    @GetMapping("/hello")
+    public String hello() {
+        return "hello festival";
     }
     
-    @PostMapping("/user")
-    public User addUser(@Param("id") int id, @Param("name") String name) {
-        ...
+    @PostMapping("/hello")
+    public String hello() {
+        return "hello festival";
     }
     
-    @PutMapping("/user")
-    public boolean getUser(@Param("id") int id, @Param("name") String name) {
-        ...
+    @PutMapping("/hello")
+    public String hello() {
+        return "hello festival";
     }
     
-    @DeleteMapping("/user")
-    public int getUser(@Param("id") int id) {
-        ...
+    @DeleteMapping("/hello")
+    public String hello() {
+        return "hello festival";
     }
     
 }
@@ -51,14 +67,16 @@ public class UserController {
 
 ## context
 
-当mapping方法的参数类型为RoutingContext时，支持将http请求的上下文注入给它：
+WebServer对于每一个请求，都会创建一个RoutingContext，代表请求的上下文，通过RoutingContext可以获取所有的请求数据以及对请求作出一些响应，具体可以参考Vertx-Web的相关问题。RoutingContext的获取，可以通过在路由方法上声明一个RoutingContext来实现，RoutingContext的实例将自动注入到方法上。
+
 ```java
 @GetMapping("/testContext")
-public Void test(RoutingContext routingContext) {
+public void test(RoutingContext routingContext) {
     ...
 }
 ```
-可以通过RoutingContext对http请求和相应做多种操作：
+
+获取了RoutingContext之后，可以通过RoutingContext对Http请求和响应做多种操作：
 - 获取请求参数
     ```java
     MultiMap queryParams = routingContext.queryParams();
@@ -81,4 +99,4 @@ public Void test(RoutingContext routingContext) {
         .putHeader("content-type", "text/plain")
         .end("Hello World from Vert.x-Web!");
     ```
-更多routingContext用法请参考[RoutingContext文档](https://vertx.io/docs/apidocs/io/vertx/reactivex/ext/web/RoutingContext.html)、[HttpServerRequest文档](https://vertx.io/docs/apidocs/io/vertx/reactivex/core/http/HttpServerRequest.html)[HttpServerResponse文档](https://vertx.io/docs/apidocs/io/vertx/reactivex/core/http/HttpServerResponse.html)
+更多RoutingContext用法请参考[RoutingContext文档](https://vertx.io/docs/apidocs/io/vertx/reactivex/ext/web/RoutingContext.html)、[HttpServerRequest文档](https://vertx.io/docs/apidocs/io/vertx/reactivex/core/http/HttpServerRequest.html)[HttpServerResponse文档]、(https://vertx.io/docs/apidocs/io/vertx/reactivex/core/http/HttpServerResponse.html)。

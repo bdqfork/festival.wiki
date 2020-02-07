@@ -10,7 +10,7 @@
 <dependency>
     <artifactId>festival-web</artifactId>
     <groupId>com.github.bdqfork</groupId>
-    <version>0.3</version>
+    <version>{lasted.version}</version>
 </dependency>
 ```
 
@@ -28,24 +28,21 @@
 </plugin>
 ```
 
-### 创建@Route注解的控制层
+### 创建@Route注解的路由
 
-新建一个HelloController类加上@Route注解来使之成为控制层，注意为了效率我们通常增加@Singleton注解避免他在容器中反复创建：
+新建一个HelloController类加上@Route注解来使之成为路由，并创建一个hello方法，通过@GetMapping将请求映射到该方法。
 
 ```java
 @Singleton
 @Route
 public class HelloController {
-}
-```
 
-在HelloController中创建hello方法并加入@GetMapping注解指明对应的url和请求方法：
-
-```java
+    //使用@GetMapping注解指明对应的url和请求方法
     @GetMapping("/hello")
     public String hello() {
         return "hello festival";
     }
+}
 ```
 
 ### 启动项目
