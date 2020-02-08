@@ -29,7 +29,7 @@ server:
 public class ConfigBean{}
 ```
 
-下面是一个例子，resource目录下的application.xml文件如下：
+下面是一个例子，resource目录下的application.properties文件如下：
 
 ```properties
 localhost = 127.0.0.1
