@@ -37,7 +37,7 @@ public class ConfigBean{}
 
 ```properties
 localhost = 127.0.0.1
-driver = com.mysql.
+driver = com.mysql.jdbc.Driver
 ```
 
 在配置类中无需设置属性：
