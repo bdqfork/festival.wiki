@@ -43,8 +43,6 @@ driver = com.mysql.jdbc.Driver
 public class ConfigBean{}
 ```
 
-
-
 ## property
 
 实现配置类的属性注入需要使用@Value注解
@@ -77,7 +75,7 @@ publiv class Bean{}
 ```
 接下来使用@Named注解标注工厂方法
 ```java
-@Configuration("server")
+@Configuration(prefix = "server")
 public class ConfigBean{
     @Value("localhost")
     private String localhost;
