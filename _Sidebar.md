@@ -22,6 +22,8 @@
   * [factory](https://github.com/bdqfork/festival/wiki/JavaConfig#factory)
 
 * [Context](https://github.com/bdqfork/festival/wiki/Context)
+  * [processor](https://github.com/bdqfork/festival/wiki/Context#processor)
+  * [aware](https://github.com/bdqfork/festival/wiki/Context#aware)
 
 ## [AOP](https://github.com/bdqfork/festival/wiki/AOP)
 
