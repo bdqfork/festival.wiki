@@ -56,12 +56,12 @@ public class ConfigBean{}
 下面是一个例子：
 
 ```java
-@Configuration("server")
+@Configuration
 public class ConfigBean{
     @Value("localhost")
     private String localhost;
-    @Value("names")
-    private List<String> names;
+    @Value("driver")
+    private String driver;
 }
 ```
 
