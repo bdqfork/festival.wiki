@@ -40,7 +40,7 @@ localhost = 127.0.0.1
 driver = com.mysql.jdbc.Driver
 ```
 
-在配置类中无需设置属性：
+在注解中无需设置属性：
 
 ```java
 @Configuration
