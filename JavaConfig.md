@@ -18,8 +18,8 @@
 
 ```yaml
 server:
-	localhost: 127.0.0.1
-	names:
+    localhost: 127.0.0.1
+    names:
         - name1
         - name2
 ```
