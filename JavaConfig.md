@@ -10,7 +10,7 @@
 属性：
 
 * prefix：配置项的前缀。（可选）
-
+如配置文件使用properties格式，则value属性则无需设置。
 例如，resource目录下的application.yaml文件如下：
 
 ```yaml
@@ -27,8 +27,6 @@ server:
 @Configuration(prefix = "server")
 public class ConfigBean{}
 ```
-
-如配置文件使用properties格式，则value属性则无需设置。
 
 下面是一个例子，resource目录下的application.xml文件如下：
 
@@ -71,8 +69,12 @@ public class ConfigBean{
 在配置类中使用@Named注解标注工厂方法，容器会将工厂方法的产品存储到容器中并注入依赖。产品实例可以直接通过beanName和类型获取。同时，工厂方法也可以使用@Singleton注解设置Scope属性。
 需要注意的是，只有在配置类中才可以配置工厂方法。
 
-假设我们新建了一个Bean类，这个工厂方法的产品实例是我们刚刚建好的Bean实例，代码如下：
-
+示例如下，首先创建一个Bean，作为工厂方法的返回类型。
+```java
+@Named
+publiv class Bean{}
+```
+接下来使用@Named注解标注工厂方法
 ```java
 @Configuration("server")
 public class ConfigBean{
