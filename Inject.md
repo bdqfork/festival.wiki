@@ -1,6 +1,6 @@
 ## 概述
 
-@Inject是JSR330中的注解。@Resource是JSR250中的注解。容器会为@Inject标注的成员自动注入依赖。@Resource注解可以通过**指定beanName**为成员变量和setter方法注入依赖。此外，依赖必须存在于容器中，才能正确注入。有关配置文件的属性注入请查看Config篇。
+@Inject是JSR330中的注解。@Resource是JSR250中的注解。容器会为@Inject标注的成员自动注入依赖。@Resource注解可以通过**指定beanName**为成员变量和setter方法注入依赖。此外，依赖必须存在于容器中，才能正确注入。有关配置文件的属性注入请查看JavaConfig篇。
 
 @Resource注解的属性：
 
