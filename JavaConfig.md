@@ -1,7 +1,4 @@
 ## 概述
-
-本章主要介绍配置类的编写。
-
 @Configuration可以将类标记为配置类，并存放到容器中。配置类中支持配置文件的属性注入和编写工厂方法。在上下文启动时，容器会自动扫描resource目录下的配置文件，并将其注入到配置类@Value标注的属性中。
 
 配置文件默认命名为application。
@@ -12,7 +9,7 @@
 
 属性：
 
-* value：用于标记yaml配置文件的item。
+* prefix：配置项的前缀。（可选）
 
 例如，resource目录下的application.yaml文件如下：
 
@@ -27,7 +24,7 @@ server:
 在配置类中应如下配置：
 
 ```java
-@Configuration("server")
+@Configuration(prefix = "server")
 public class ConfigBean{}
 ```
 
