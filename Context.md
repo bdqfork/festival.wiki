@@ -75,7 +75,7 @@ BeanFactoryPostProcessor接口是beanFactory对bean属性处理容器，通过�
 public class ProcessorExample2 implements BeanFactoryPostProcessor{
 	public void postProcessBeanFactory(ConfigurableBeanFactory beanFactory) throws BeansException {
         //获取所有的beanDefinition
-        Map<String, BeanDefinition> beanDefinations = beanFactory.getBeanDefinitions().values();
+        Map<String, BeanDefinition> beanDefinations = beanFactory.getBeanDefinitions();
         //后续操作
         ...
     }
