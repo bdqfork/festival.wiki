@@ -8,7 +8,7 @@ AnnotationApplicationContext是使用注解扫描bean的上下文。
 
 在启动容器时需要调用start()方法。可以通过使用getBean()方法获取bean实例。
 
-例如，我要获取src/main/java/bean下名为“ExampleBean”的bean，示例如下：
+例如，获取src/main/java/bean下名为“ExampleBean”的bean，示例如下：
 
 ```java
 public class Example{
