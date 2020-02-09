@@ -88,9 +88,9 @@ public class ProcessorExample2 implements BeanFactoryPostProcessor{
 
 实现ResourceReaderAware、BeanFactoryAware、ClassLoaderAware接口的Bean可以从上下文中获取对应的属性。
 
-* **ResourceReaderAware**：通过重写setResourceReader方法设置资源读取器。
-* **BeanFactoryAware**：通过重写setBeanFactory方法设置bean工厂。
-* **ClassLoaderAware**：通过重写setClassLoader方法设置类加载器。
+* **ResourceReaderAware**：实现此接口可以获取资源读取器。
+* **BeanFactoryAware**：实现此接口获取bean工厂。
+* **ClassLoaderAware**：实现此接口获取类加载器。
 
 下面是一个例子：
 
