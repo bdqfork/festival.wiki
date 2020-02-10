@@ -32,23 +32,31 @@ Example:
 
 ```java
     @PostMapping("/user")
-	public User addUser(@Param("id") int age,	//13 
-                        @Param("name") String name,		//"xiaoming"
-                        @Param("isActive") boolean active, 		//true
-                        @Param("score") float score		//83.5
+	public User addUser(@Param("age") int age,
+                        @Param("name") String name,
+                        @Param("isActive") boolean active,
+                        @Param("score") float score
                         ) {
-        ...
+        System.out.println(name); //xiaoming
+        System.out.println(active); //true
+        System.out.println(age); //13
+        System.out.println(score); //83.5
+        //...
     }
 ```
 
 ```java
     @PostMapping("/user")
-	public User addUser(@Param("id") Integer age,	//13 
-                        @Param("name") String name,		//"xiaoming"
-                        @Param("isActive") Boolean active, 		//true
-                        @Param("score") Double score		//83.5
+	public User addUser(@Param("age") Integer age,
+                        @Param("name") String name,
+                        @Param("isActive") Boolean active,
+                        @Param("score") Double score
                         ) {
-        ...
+        System.out.println(name); //xiaoming
+        System.out.println(active); //true
+        System.out.println(age); //13
+        System.out.println(score); //83.5
+        //...
     }
 ```
 
@@ -68,13 +76,11 @@ Example:
 
 ```java
     @PostMapping("/user")
-	public User addUser(Map user
-    /*  {
-            "username": "xiaoming"   
-            "isActive": "true"   
-            "age": "13"
-            "score": "83.5"  
-        }   */) {
-        ...
+	public User addUser(Map user) {
+        System.out.println(user.get("username")); //xiaoming
+        System.out.println(user.get("isActive")); //true
+        System.out.println(user.get("age")); //13
+        System.out.println(user.get("score")); //83.5
+        //...
     }
 ```
