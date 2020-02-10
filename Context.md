@@ -1,4 +1,4 @@
-## AnnotationApplicationContext
+## annotation
 
 AnnotationApplicationContext是使用注解扫描bean的上下文。
 
