@@ -107,3 +107,22 @@ public void test(RoutingContext routingContext) {
 
 如果想要直接获取Router对象来配置路由，可以定义一个可被容器扫描的Bean类并且实现RouterAware接口，WebContext在处理此类bean的时候会通过调用此bean的setRouter(Router router)方法将webServer的Router对象传入这个bean，拿到Router对象后，我们可以对路由进行个性化配置。配置方法详见[vertx]( https://vertx.io/docs/vertx-web/java/ )中关于Router和Route的介绍及[Router API文档]( https://vertx.io/docs/apidocs/io/vertx/ext/web/Router.html )和[Route API文档](https://vertx.io/docs/apidocs/io/vertx/ext/web/Route.html)。 
 
+Example:
+
+```java
+@Named
+public class RouterConfiguration implements RouterAware {
+
+    Router router;
+
+    @Override
+    public void setRouter(Router router) throws BeansException {
+        this.router = router;
+        router.route(HttpMethod.GET, "/costom").handler(routingContext -> {
+            routingContext.response().end("Hello");
+        });
+    }
+}
+```
+
+访问 http://localhost:8083/costom 获得结果Hello。
