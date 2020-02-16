@@ -39,7 +39,7 @@ driver = com.mysql.cj.jdbc.Driver
 port = 3306
 ```
 
-在注解中无需设置prefix属性，但是需要设置location属性：
+需要设置location属性来读取配置文件：
 
 ```java
 @Configuration(location = "jdbcConfig.properties")
