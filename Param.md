@@ -32,11 +32,10 @@ Example:
 
 ```java
     @PostMapping("/user")
-	public User addUser(@Param("age") int age,
+    public User addUser(@Param("age") int age,
                         @Param("name") String name,
                         @Param("isActive") boolean active,
-                        @Param("score") float score
-                        ) {
+                        @Param("score") float score) {
         System.out.println(name); //xiaoming
         System.out.println(active); //true
         System.out.println(age); //13
@@ -47,7 +46,7 @@ Example:
 
 ```java
     @PostMapping("/user")
-	public User addUser(@Param("age") Integer age,
+    public User addUser(@Param("age") Integer age,
                         @Param("name") String name,
                         @Param("isActive") Boolean active,
                         @Param("score") Double score
@@ -76,7 +75,7 @@ Example:
 
 ```java
     @PostMapping("/user")
-	public User addUser(Map user) {
+    public User addUser(MultiMap user) {
         System.out.println(user.get("username")); //xiaoming
         System.out.println(user.get("isActive")); //true
         System.out.println(user.get("age")); //13
