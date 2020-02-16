@@ -49,3 +49,7 @@
 * [Auth](https://github.com/bdqfork/festival/wiki/Auth)
 
 * [VerticleService](https://github.com/bdqfork/festival/wiki/VerticleService)
+
+## Information
+
+* [ChangeLog](https://github.com/bdqfork/festival/wiki/ChangeLog)
