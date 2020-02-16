@@ -6,7 +6,7 @@ Route是festival-web核心功能之一，在编写Web服务的时候，首先需
 
 ```java
 @Singleton
-@Route
+@RouteController
 public class HelloController {
     
     //hello方法最终的请求路径是/hello
