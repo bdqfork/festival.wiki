@@ -2,7 +2,7 @@ WebServer对于每一个请求，都会创建一个RoutingContext，代表请求
 
 RoutingContext的获取，可以通过在路由方法上声明一个RoutingContext参数来实现，RoutingContext的实例将自动注入到此参数上；除此以外，通过解析RoutingContext对象，我们可以得到HttpServerRequest和HttpServerResponse对象。
 
-通过在路由方法上声明HttpRequest或HttpResponse类型的参数，WebServer也会将对应实例自动注入到此参数上。
+通过在路由方法上声明HttpServerRequest或HttpServerResponse类型的参数，WebServer也会将对应实例自动注入到此参数上。
 
 Example:
 
