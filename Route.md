@@ -21,7 +21,7 @@ public class HelloController {
 ```java
 @Singleton
 @RouteMapping("/parent")
-@Route
+@RouteController
 public class HelloController {
     
     //hello方法最终的请求路径是/parent/hello
@@ -39,7 +39,7 @@ public class HelloController {
 
 ```java
 @Singleton
-@Route
+@RouteController
 public class UserController {
 
     @GetMapping("/hello")
