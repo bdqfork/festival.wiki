@@ -126,3 +126,18 @@ public class RouterConfiguration implements RouterAware {
 ```
 
 访问 http://localhost:8083/costom 获得结果Hello。
+
+除了直接获取Router对象来添加自定义路由的方式之外，还可以通过向容器注入RouteAttribute实例来添加自定义路由，这也是推荐的方式。通过注入RouteAttribute添加的路由，可以被Filter拦截。使用方式如下：
+```java
+@Singleton
+@Named("route1")
+public RouteAttribute customRoute() {
+    return RouteAttribute.builder()
+            .httpMethod(HttpMethod.GET)
+            .url("/custom")
+            .contextHandler(routingContext -> {
+                routingContext.response().end("test custom!");
+            })
+            .build();
+}
+```
