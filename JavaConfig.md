@@ -1,4 +1,5 @@
 ## 概述
+
 @Configuration可以将类标记为配置类，并存放到容器中。配置类中支持配置文件的属性注入和编写工厂方法。在上下文启动时，容器会自动扫描resource目录下的配置文件，并将其注入到配置类@Value标注的属性中。
 
 配置文件默认命名为application。
@@ -10,6 +11,7 @@
 属性：
 
 * prefix：配置项的前缀。（可选）
+* location：为配置类指定加载自定义目录下配置文件（可选）
 
 如配置文件使用properties格式，则value属性则无需设置。
 例如，resource目录下的application.yaml文件如下：
@@ -29,19 +31,22 @@ server:
 public class ConfigBean{}
 ```
 
-下面是一个例子，resource目录下的application.properties文件如下：
+下面是一个例子，resource目录下的jdbcConfig.properties文件如下：
 
 ```properties
 localhost = 127.0.0.1
-driver = com.mysql.jdbc.Driver
+driver = com.mysql.cj.jdbc.Driver
+port = 3306
 ```
 
-在注解中无需设置属性：
+在注解中无需设置prefix属性，但是需要设置location属性：
 
 ```java
-@Configuration
+@Configuration(location = "jdbcConfig.properties")
 public class ConfigBean{}
 ```
+
+
 
 ## property
 
@@ -69,11 +74,14 @@ public class ConfigBean{
 需要注意的是，只有在配置类中才可以配置工厂方法。
 
 示例如下，首先创建一个Bean，作为工厂方法的返回类型。
+
 ```java
 @Named
 publiv class Bean{}
 ```
+
 接下来使用@Named注解标注工厂方法
+
 ```java
 @Configuration(prefix = "server")
 public class ConfigBean{
