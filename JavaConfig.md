@@ -39,7 +39,7 @@ server.localhost = 127.0.0.1
 server.driver = com.mysql.cj.jdbc.Driver
 server.port = 3306
 ```
-配置文件中的三个前缀为“server”，prefix属性设置为“server”,
+配置文件中的三个属性的前缀均为“server”，所以prefix属性设置为“server”,
 
 为了读取该配置文件，需要设置location属性来读取配置文件：
 
