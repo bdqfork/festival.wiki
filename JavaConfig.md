@@ -13,7 +13,6 @@
 * prefix：配置项的前缀。（可选）
 * location：为配置类指定加载自定义目录下配置文件（可选）
 
-如配置文件使用properties格式，则value属性则无需设置。
 例如，resource目录下的application.yaml文件如下：
 
 ```yaml
