@@ -30,7 +30,7 @@ server:
 public class ConfigBean{}
 ```
 
-下面是一个例子，假设我们需要读取resource目录下的jdbcConfig.properties文件：
+下面是一个例子，resource目录下的jdbcConfig.properties文件如下：
 
 ```properties
 localhost = 127.0.0.1
@@ -38,14 +38,12 @@ driver = com.mysql.cj.jdbc.Driver
 port = 3306
 ```
 
-那么就需要设置location属性来读取配置文件：
+需要设置location属性来读取配置文件：
 
 ```java
 @Configuration(location = "jdbcConfig.properties")
 public class ConfigBean{}
 ```
-
-
 
 ## property
 
@@ -66,6 +64,15 @@ public class ConfigBean{
     private List<String> names;
 }
 ```
+
+在配置文件中，如果指定了profile属性，则会加载以profile值结尾的配置文件。
+如以下配置文件：
+
+application.yaml
+```yaml
+profile: dev
+```
+由于指定了profile为dev，因此在加载配置文件时，将读取application-dev.yaml作为配置文件，而抛弃原本application.yaml中的配置。利用profile可以指定不同环境下的配置文件。
 
 ## factory
 
