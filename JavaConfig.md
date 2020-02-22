@@ -13,6 +13,7 @@
 * prefix：配置项的前缀。（可选）
 * location：为配置类指定加载自定义目录下配置文件（可选）
 
+配置项的前缀：有时，为了简化操作，我们会为属性添加前缀。
 例如，resource目录下的application.yaml文件如下：
 
 ```yaml
@@ -22,8 +23,9 @@ server:
         - name1
         - name2
 ```
-
-在配置类中应如下配置：
+在这个配置文件中，我们为localhost和names属性添加了前缀“server”。
+为@Configuration注解设置prefix属性，就可以使配置类的属性配置更加容易。
+如下：
 
 ```java
 @Configuration(prefix = "server")
