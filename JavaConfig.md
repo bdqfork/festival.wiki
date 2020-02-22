@@ -30,7 +30,7 @@ server:
 public class ConfigBean{}
 ```
 
-下面是一个例子，resource目录下的jdbcConfig.properties文件如下：
+下面是一个例子，假设我们需要读取resource目录下的jdbcConfig.properties文件：
 
 ```properties
 localhost = 127.0.0.1
@@ -38,7 +38,7 @@ driver = com.mysql.cj.jdbc.Driver
 port = 3306
 ```
 
-需要设置location属性来读取配置文件：
+那么就需要设置location属性来读取配置文件：
 
 ```java
 @Configuration(location = "jdbcConfig.properties")
