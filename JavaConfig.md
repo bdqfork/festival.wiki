@@ -71,8 +71,14 @@ public class ConfigBean{
 application.yaml
 ```yaml
 profile: dev
+name: hello
 ```
-由于指定了profile为dev，因此在加载配置文件时，将读取application-dev.yaml作为配置文件，而抛弃原本application.yaml中的配置。利用profile可以指定不同环境下的配置文件。
+
+application-dev.yaml
+```yaml
+name: hello-dev
+```
+由于指定了profile为dev，因此在加载配置文件时，将读取application-dev.yaml作为配置文件，而抛弃原本application.yaml中的配置。最终读取到的name属性值是hello-dev，而不是hello。利用profile可以指定不同环境下的配置文件。
 
 ## factory
 
