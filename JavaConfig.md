@@ -34,6 +34,7 @@ public class ConfigBean{
 }
 ```
 (有关@Value注解的用法，请查看property部分)
+
 现在添加了前缀“server”，只需要为@Configuration注解设置prefix属性，就可以使配置类的属性配置更加容易。
 如下：
 
