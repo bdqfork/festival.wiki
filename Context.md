@@ -66,7 +66,7 @@ public class ProcessorExample1 implements BeanPostProcessor{
 
 ### BeanFactoryPostProcessor
 
-BeanFactoryPostProcessor接口是beanFactory对bean属性处理容器，通过实现此接口，可以管理所有beanDefination（未实例化的Bean信息）。
+BeanFactoryPostProcessor接口是处理beanFactory中bean信息的接口，通过实现此接口，可以管理所有beanDefination（未实例化的Bean信息）。
 
 下面是一个例子
 
