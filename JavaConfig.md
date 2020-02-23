@@ -23,13 +23,28 @@ server:
         - name1
         - name2
 ```
-在这个配置文件中，我们为localhost和names属性添加了前缀“server”。
-为@Configuration注解设置prefix属性，就可以使配置类的属性配置更加容易。
+在这个配置文件中，原本我们想要获取localhost和names属性的值需要这样写：
+```java
+@Configuration
+public class ConfigBean{
+    @Value("server.localhost")
+    private String localhost;
+    @Value("server.names")
+    private List<String> names;
+}
+```
+
+现在添加了前缀“server”，只需要为@Configuration注解设置prefix属性，就可以使配置类的属性配置更加容易。
 如下：
 
 ```java
 @Configuration(prefix = "server")
-public class ConfigBean{}
+public class ConfigBean{
+    @Value("localhost")
+    private String localhost;
+    @Value("names")
+    private List<String> names;
+}
 ```
 
 下面是另一个例子，resource目录下的jdbcConfig.properties文件如下：
