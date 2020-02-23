@@ -41,7 +41,7 @@ server.port = 3306
 ```
 配置文件中的三个属性的前缀均为“server”，所以prefix属性设置为“server”,
 
-因为jdbcConfig.properties不是配置文件默认读取路劲，所以为了读取该配置文件，需要设置location属性：
+因为jdbcConfig.properties不是配置文件默认读取路径，所以为了读取该配置文件，需要设置location属性：
 
 ```java
 @Configuration(location = "jdbcConfig.properties", prefix = "server")
