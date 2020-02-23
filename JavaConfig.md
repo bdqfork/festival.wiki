@@ -2,7 +2,7 @@
 
 @Configuration可以将类标记为配置类，并存放到容器中。配置类中支持配置文件的属性注入和编写工厂方法。在上下文启动时，容器会自动扫描resource目录下的配置文件，并将其注入到配置类@Value标注的属性中。
 
-配置文件默认命名为application。
+配置文件的默认加载路径为application.yaml或application.properties。
 
 ## configuration
 
