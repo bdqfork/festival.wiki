@@ -6,7 +6,7 @@ AnnotationApplicationContext是使用注解扫描bean的上下文。
 
 * String... scanPaths：需要扫描的包。允许传入多个路径。
 
-在启动容器时需要调用start()方法。可以通过使用getBean()方法获取bean实例。
+在启动上下文时需要调用start()方法。可以通过使用getBean()方法获取bean实例。
 
 例如，获取src/main/java/bean下名为“ExampleBean”的bean，示例如下：
 
