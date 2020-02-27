@@ -39,6 +39,8 @@
   * [consumes](https://github.com/bdqfork/festival/wiki/Route#consumes)
   * [cors](https://github.com/bdqfork/festival/wiki/Route#cors)
   * [timeout](https://github.com/bdqfork/festival/wiki/Route#timeout)
+  * [static](https://github.com/bdqfork/festival/wiki/Route#static)
+  * [template](https://github.com/bdqfork/festival/wiki/Route#template)
 
 * [Param](https://github.com/bdqfork/festival/wiki/Param)
   * [primitive](https://github.com/bdqfork/festival/wiki/Param#primitive)
