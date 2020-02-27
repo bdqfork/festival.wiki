@@ -146,3 +146,5 @@ public RouteAttribute customRoute() {
 ## consumes
 ## cors
 ## timeout
+## static
+## template
