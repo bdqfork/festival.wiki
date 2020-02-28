@@ -220,7 +220,7 @@ Thymeleaf可以直接使用ModelAndView中model的属性。
 
 ### FreeMarker
 
-要使用FreeMarker，你需要在项目中添加以下依赖项： ` io.vertx:vertx-web-templ-freemarker:${version} `
+要使用FreeMarker，您需要在项目中添加以下依赖项： ` io.vertx:vertx-web-templ-freemarker:${version} `
 
 FreeMarker可以直接使用ModelAndView中model的属性。
 
@@ -236,7 +236,7 @@ ${hello}
 
 ### Jade
 
-要使用Jade，你需要在项目中添加以下依赖项：` io.vertx:vertx-web-templ-jade: ${version}`
+要使用Jade，您需要在项目中添加以下依赖项：` io.vertx:vertx-web-templ-jade: ${version}`
 
 Jade可以直接使用ModelAndView中model的属性。
 
