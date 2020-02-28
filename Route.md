@@ -148,3 +148,104 @@ public RouteAttribute customRoute() {
 ## timeout
 ## static
 ## template
+
+festival框架提供对几种模板引擎的支持，包括Jade、Freemarker、Thymeleaf。有关这三种模板引擎的写法请查阅官方文档。
+
+要想在框架中启用模板引擎，您需要在application.yaml中设置：
+
+```yaml
+server:
+	template:
+		enable: true
+```
+
+或者在application.properties中设置：
+
+```properties
+server.template.enable = true
+```
+
+在配置文件中，template有如下属性：
+
+* enable：是否启用模板引擎。
+* type：设置模板引擎类型，可以设置的属性有"freemarker"、"thymeleaf"、"jade"。（必选）
+* cache.enable：设置是否启用缓存，默认为开。
+* path：设置读取模板引擎路径，默认为“src/main/resources/template”。
+* suffix：设置模板引擎文件后缀。（必选）
+
+### ModelAndView
+
+ModelAndView通常在controller中，作为返回值使用，于向客户端返回模型和视图。
+
+ModelAndView有如下两个构造方法：
+
+* ModelAndView(String view)：
+  * view：指定模板引擎的文件名称（不包括文件名后缀）
+* ModelAndView(String view, Map<String, Object> model)：
+  * view：指定模板引擎的文件名称（不包括文件名后缀）
+  * model：为ModelAndView设置model
+
+使用add()方法可以为model添加属性。
+
+下面是一个使用ModelAndView的例子：
+
+```java
+@Singleton
+@RouteController
+public class example{
+    @GetMapping("/modelandview")
+    public ModelAndView testJade() {
+        ModelAndView modelAndView = new ModelAndView("template");
+        modelAndView.add("hello", "hello modelandview");
+        return modelAndView;
+    }
+}
+```
+
+### Thymeleaf
+
+要使用Thymeleaf，您需要在项目中添加以下*依赖项*： `io.vertx:vertx-web-templ-thymeleaf:${version}`。 
+
+Thymeleaf可以直接使用ModelAndView中model的属性。
+
+下面是一个例子：
+
+```html
+<p th:text="${hello}"></p>
+```
+
+我们将看到：
+
+> hello modelandview
+
+### FreeMarker
+
+要使用FreeMarker，你需要在项目中添加以下依赖项： ` io.vertx:vertx-web-templ-freemarker:${version} `
+
+FreeMarker可以直接使用ModelAndView中model的属性。
+
+下面是一个例子：
+
+```freemarker
+${hello}
+```
+
+我们将看到：
+
+> hello modelandview
+
+### Jade
+
+要使用Jade，你需要在项目中添加以下依赖项：` io.vertx:vertx-web-templ-jade: ${version}`
+
+Jade可以直接使用ModelAndView中model的属性。
+
+下面是一个例子：
+
+```jade
+div !{hello}
+```
+
+我们将看到：
+
+> hello modelandview
