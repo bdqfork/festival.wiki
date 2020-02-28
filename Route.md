@@ -194,7 +194,7 @@ ModelAndView有如下两个构造方法：
 @RouteController
 public class example{
     @GetMapping("/modelandview")
-    public ModelAndView testJade() {
+    public ModelAndView exampleModelAndView() {
         ModelAndView modelAndView = new ModelAndView("template");
         modelAndView.add("hello", "hello modelandview");
         return modelAndView;
