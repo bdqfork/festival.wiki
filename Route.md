@@ -155,8 +155,8 @@ festival框架提供对几种模板引擎的支持，包括Jade、Freemarker、T
 
 ```yaml
 server:
-	template:
-		enable: true
+    template:
+        enable: true
 ```
 
 或者在application.properties中设置：
